@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REPX Studio – Tu Espacio de Entrenamiento en Vic</title>
+  <!-- ═══════════════════════════════════════════════
+       SEGURIDAD — Cabeceras de protección
+  ═══════════════════════════════════════════════ -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' 'unsafe-inline'
+             https://fonts.googleapis.com https://fonts.gstatic.com
+             https://maps.google.com https://www.google.com
+             https://cdn.jsdelivr.net https://api.emailjs.com;
+             img-src 'self' data: https:;
+             frame-src https://maps.google.com https://www.google.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- ═══════════════════════════════════════════════
+       EMAIL — EmailJS (envío notificaciones de alta)
+       SETUP (solo una vez):
+       1. Crea cuenta gratuita en https://www.emailjs.com
+       2. Conecta tu Gmail (carlesbadiaz@gmail.com) como servicio
+       3. Crea una plantilla con las variables:
+          {{nombre}}, {{apellidos}}, {{email}}, {{telefono}},
+          {{fecha_nac}}, {{plan}}, {{como_conociste}}
+       4. Sustituye los tres valores de abajo
+  ═══════════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    // ▼ CAMBIA ESTOS TRES VALORES POR LOS DE TU CUENTA EMAILJS ▼
+    const EMAILJS_PUBLIC_KEY  = 'OaMfcZ0pd-Lo1-yz-';
+    const EMAILJS_SERVICE_ID  = 'service_af9k9x3';
+    const EMAILJS_TEMPLATE_ID = 'template_fpl1v5e';
+    // ▲ ─────────────────────────────────────────────────────── ▲
+    (function(){ try{ emailjs.init(EMAILJS_PUBLIC_KEY); }catch(e){} })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:         #F4F2EE;
+      --bg-alt:     #EDEAE4;
+      --white:      #FFFFFF;
+      --primary:    #6E9B73;
+      --primary-dk: #4D7A53;
+      --primary-lt: #EBF3EC;
+      --accent:     #BF8F69;
+      --accent-lt:  #F5E9DC;
+      --text:       #1A1A18;
+      --text-mid:   #5C5A56;
+      --text-lt:    #9A9896;
+      --border:     #DDD9D3;
+      --ease:       .4s cubic-bezier(.22,1,.36,1);
+      --ease-fast:  .25s cubic-bezier(.22,1,.36,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    ul { list-style: none; }
+    input, select, textarea { font-size: 16px; } /* evita zoom automático en iOS al enfocar inputs */
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+    /* ─── TYPOGRAPHY ─── */
+    .section-tag {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--primary); margin-bottom: 14px; display: block;
+    }
+    .section-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 900;
+      line-height: 1.1; letter-spacing: -.03em; margin-bottom: 18px;
+    }
+    .section-sub { font-size: 1.05rem; color: var(--text-mid); line-height: 1.75; max-width: 560px; }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 110px 0; }
+    .section-header { margin-bottom: 64px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+
+    /* ─── MAGNETIC BUTTON ─── */
+    .mag-wrap {
+      display: inline-block;
+      transition: transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 28px; border-radius: 50px; font-size: .93rem;
+      font-weight: 600; transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, background .3s ease, border-color .3s ease;
+      border: 2px solid transparent; white-space: nowrap; position: relative; overflow: hidden;
+    }
+    /* Glint sweep */
+    .btn::after {
+      content: ''; position: absolute;
+      top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      transform: skewX(-20deg);
+      transition: left .55s ease;
+    }
+    .btn:hover::after { left: 160%; }
+
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dk); border-color: var(--primary-dk); box-shadow: 0 12px 28px rgba(110,155,115,.38); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--text); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover { background: #A87858; border-color: #A87858; box-shadow: 0 12px 28px rgba(191,143,105,.38); }
+    .btn-ghost { background: rgba(255,255,255,.28); color: #fff; border-color: rgba(255,255,255,.55); backdrop-filter: blur(10px); }
+    .btn-ghost:hover { background: rgba(255,255,255,.40); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-dark { background: var(--text); color: #fff; border-color: var(--text); }
+    .btn-dark:hover { background: #333; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+    .btn-lg { padding: 17px 36px; font-size: 1rem; }
+    .btn svg { flex-shrink: 0; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .btn:hover svg { transform: translateX(3px); }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 22px 0; transition: padding .4s ease, background .4s ease, box-shadow .4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(244,242,238,.95); backdrop-filter: blur(24px) saturate(1.8);
+      padding: 13px 0; box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-size: 1.3rem; font-weight: 900; letter-spacing: -.03em; }
+    .nav-logo em { font-style: normal; color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-size: .855rem; font-weight: 500; color: var(--text-mid);
+      transition: color var(--ease-fast); position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px; background: var(--primary);
+      transition: width .35s cubic-bezier(.22,1,.36,1); border-radius: 1px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    /* ─── AUTH DROPDOWN ─── */
+    .auth-rel { position: relative; }
+    .auth-dd { position:absolute; top:calc(100% + 14px); right:0; background:var(--white);
+      border-radius:18px; box-shadow:0 8px 40px rgba(0,0,0,.13); padding:8px;
+      min-width:270px; z-index:300; opacity:0; pointer-events:none;
+      transform:translateY(-8px); transition:opacity .2s, transform .2s; }
+    .auth-dd.open { opacity:1; pointer-events:all; transform:translateY(0); }
+    .auth-dd-title { padding:12px 14px 4px; font-size:.72rem; font-weight:700;
+      color:var(--text-mid); letter-spacing:.07em; text-transform:uppercase; }
+    .auth-dd-form { padding:4px 14px 12px; }
+    .auth-dd-form .form-input { font-size:.83rem; padding:10px 12px; margin-bottom:8px; width:100%; box-sizing:border-box; }
+    .auth-dd-form .btn { width:100%; justify-content:center; padding:10px; font-size:.83rem; }
+    .auth-dd-sep { height:1px; background:var(--bg-alt); margin:6px 0; }
+    .auth-dd-link { display:block; padding:10px 14px; border-radius:10px;
+      font-size:.85rem; color:var(--text); cursor:pointer; transition:background .15s; border:none; background:none; width:100%; text-align:left; }
+    .auth-dd-link:hover { background:var(--bg-alt); }
+    .auth-dd-err { color:#C05050; font-size:.78rem; margin:0 0 8px; display:none; font-weight:500; }
+    .auth-dd-user { padding:10px 14px; }
+    .auth-dd-name { font-weight:700; font-size:.9rem; }
+    .auth-dd-email { font-size:.76rem; color:var(--text-mid); margin-top:2px; }
+    /* ─── ADMIN PANEL ─── */
+    .admin-overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); backdrop-filter:blur(4px);
+      z-index:2000; display:none; align-items:center; justify-content:center; }
+    .admin-overlay.open { display:flex; }
+    .admin-box { background:var(--white); border-radius:22px; padding:32px;
+      max-width:660px; width:92%; max-height:82vh; overflow-y:auto; }
+    .admin-title { font-size:1.15rem; font-weight:800; }
+    .admin-count { font-size:.82rem; color:var(--text-mid); margin-top:4px; margin-bottom:24px; }
+    .admin-row { display:flex; align-items:center; gap:12px; padding:14px 0;
+      border-bottom:1px solid var(--bg-alt); }
+    .admin-info { flex:1; min-width:0; }
+    .admin-name { font-weight:600; font-size:.9rem; }
+    .admin-meta { font-size:.76rem; color:var(--text-mid); margin-top:2px; }
+    .admin-badge { padding:3px 10px; border-radius:20px; font-size:.72rem; font-weight:700; white-space:nowrap; }
+    .admin-badge.pending  { background:#FFF3CD; color:#856404; }
+    .admin-badge.approved { background:#D1E7DD; color:#0A5B35; }
+    .admin-act { padding:6px 14px; border-radius:8px; font-size:.78rem; font-weight:600;
+      cursor:pointer; border:none; white-space:nowrap; }
+    .admin-act.approve { background:var(--primary); color:#fff; }
+    .admin-act.revoke  { background:#F0F0EE; color:var(--text); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); border-radius: 1px; transition: var(--ease); }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; background: var(--bg); z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -.02em; }
+    .mobile-close { position: absolute; top: 24px; right: 24px; font-size: 1.2rem; color: var(--text-mid); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, #1E3320 0%, #2A4630 40%, #3A5C42 70%, #243B28 100%);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 45%, rgba(191,143,105,.18) 0%, transparent 60%);
+    }
+    .hero-canvas { position: absolute; inset: 0; z-index: 1; }
+    .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255,255,255,.08); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.16); padding: 8px 18px;
+      border-radius: 50px; font-size: .77rem; font-weight: 500;
+      color: rgba(255,255,255,.85); margin-bottom: 36px;
+      opacity: 0; animation: fadeDown .8s .1s ease forwards;
+    }
+    .pill-dot { width: 6px; height: 6px; background: #7DC884; border-radius: 50%; animation: blink 2.5s infinite; flex-shrink: 0; }
+
+    /* Word-mask reveal */
+    .hero-title {
+      font-size: clamp(3.2rem, 7.5vw, 6.2rem); font-weight: 900;
+      color: #fff; letter-spacing: -.04em; line-height: 1.04; margin-bottom: 28px;
+    }
+    .word-row { overflow: hidden; display: block; }
+    .word-inner {
+      display: block;
+      transform: translateY(110%);
+      animation: wordUp 1s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .word-inner.hl { color: #A8D5AC; }
+    .w1 { animation-delay: .15s; }
+    .w2 { animation-delay: .28s; }
+    .w3 { animation-delay: .41s; }
+
+    .hero-sub {
+      font-size: clamp(.95rem, 1.8vw, 1.15rem); color: rgba(255,255,255,.68);
+      line-height: 1.8; margin-bottom: 44px; max-width: 520px;
+      opacity: 0; animation: fadeUp .9s .55s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .9s .7s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.35); font-size: .68rem; letter-spacing: .14em;
+      text-transform: uppercase; animation: fadeIn 1s 1.6s ease both;
+    }
+    .hero-line { width: 1px; height: 44px; background: rgba(255,255,255,.22); animation: lineAnim 2.2s infinite; }
+
+    /* ─── STATS ─── */
+    .stats { padding: 80px 0; background: var(--white); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat { text-align: center; padding: 48px 24px; position: relative; }
+    .stat:not(:last-child)::after {
+      content: ''; position: absolute; right: 0; top: 25%; bottom: 25%;
+      width: 1px; background: var(--border);
+    }
+    .stat-num {
+      font-size: clamp(2.8rem, 4.5vw, 4rem); font-weight: 900;
+      letter-spacing: -.05em; line-height: 1; margin-bottom: 10px;
+    }
+    .stat-num em { font-style: normal; color: var(--primary); }
+    .stat-lbl { font-size: .855rem; color: var(--text-mid); font-weight: 500; }
+
+    /* ─── SERVICIOS ─── */
+    .servicios-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+    .serv-card {
+      background: var(--white); border-radius: 28px;
+      overflow: hidden; box-shadow: 0 2px 0 var(--border), 0 8px 40px rgba(0,0,0,.07);
+      transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s cubic-bezier(.22,1,.36,1);
+      transform-style: preserve-3d;
+    }
+    .serv-card:hover { transform: translateY(-10px); box-shadow: 0 2px 0 var(--border), 0 24px 60px rgba(0,0,0,.14); }
+    .serv-visual {
+      height: 300px; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .sv-machines { background: linear-gradient(145deg, #1A2E1D, #2F5038); }
+    .sv-clases   { background: linear-gradient(145deg, #4A2C18, #8A5C38); }
+    .serv-svg {
+      position: absolute; right: 32px; top: 50%; transform: translateY(-50%);
+      opacity: .25; transition: opacity .5s ease;
+    }
+    .serv-card:hover .serv-svg { opacity: .4; }
+    .serv-label {
+      position: relative; z-index: 2; width: 100%; padding: 28px 32px;
+      background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 100%);
+    }
+    .serv-label h3 { font-size: 1.8rem; font-weight: 800; color: #fff; letter-spacing: -.02em; margin-bottom: 4px; }
+    .serv-label p  { font-size: .855rem; color: rgba(255,255,255,.6); }
+    .serv-body { padding: 32px; }
+    .serv-feats { display: flex; flex-direction: column; gap: 11px; margin-bottom: 30px; }
+    .serv-feat { display: flex; align-items: center; gap: 12px; font-size: .875rem; color: var(--text-mid); }
+    .feat-check {
+      width: 22px; height: 22px; background: var(--primary-lt);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ─── CLASES ─── */
+    .clases-bg { background: var(--bg-alt); }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 44px; }
+    .filter-btn {
+      padding: 9px 22px; border-radius: 50px; border: 1.5px solid var(--border);
+      background: transparent; font-size: .83rem; font-weight: 600; color: var(--text-mid);
+      transition: var(--ease-fast);
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--text); border-color: var(--text); color: #fff; }
+    .clases-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+
+    .clase-card {
+      background: var(--white); border-radius: 20px;
+      overflow: hidden; box-shadow: 0 1px 0 var(--border), 0 4px 16px rgba(0,0,0,.06);
+      transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s cubic-bezier(.22,1,.36,1);
+      cursor: pointer;
+    }
+    .clase-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 1px 0 var(--border), 0 20px 48px rgba(0,0,0,.12); }
+    .clase-top {
+      height: 110px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .clase-letter {
+      font-size: 5.5rem; font-weight: 900; letter-spacing: -.06em;
+      color: rgba(255,255,255,.18); line-height: 1; user-select: none;
+      transition: transform .5s cubic-bezier(.22,1,.36,1);
+    }
+    .clase-card:hover .clase-letter { transform: scale(1.12); }
+    .clase-icon-wrap {
+      position: absolute; width: 44px; height: 44px;
+      background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .ct-pl  { background: linear-gradient(135deg,#5A8560,#3E6344); }
+    .ct-ba  { background: linear-gradient(135deg,#A04040,#7A2828); }
+    .ct-yo  { background: linear-gradient(135deg,#4060A0,#284A7A); }
+    .ct-zu  { background: linear-gradient(135deg,#A07828,#7A5818); }
+    .ct-sp  { background: linear-gradient(135deg,#604898,#402870); }
+    .ct-hi  { background: linear-gradient(135deg,#A04820,#7A2E0A); }
+    .ct-st  { background: linear-gradient(135deg,#286860,#145048); }
+    .ct-bf  { background: linear-gradient(135deg,#6A6828,#4A4810); }
+    .clase-body { padding: 18px; }
+    .clase-name { font-size: .95rem; font-weight: 700; margin-bottom: 5px; letter-spacing: -.01em; }
+    .clase-desc { font-size: .77rem; color: var(--text-lt); line-height: 1.55; margin-bottom: 12px; }
+    .clase-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .ctag { font-size: .68rem; padding: 3px 9px; border-radius: 50px; font-weight: 600; }
+    .ctag-g { background: var(--primary-lt); color: var(--primary-dk); }
+    .ctag-a { background: var(--accent-lt); color: #8A4E20; }
+    .ctag-b { background: #EAE8F4; color: #40286A; }
+
+    /* ─── HORARIOS ─── */
+    .horario { background: var(--white); }
+    .day-tabs {
+      display: flex; gap: 3px; background: var(--bg-alt); border-radius: 50px;
+      padding: 4px; margin-bottom: 44px; overflow-x: auto; width: fit-content;
+    }
+    .day-tab {
+      padding: 10px 22px; border-radius: 50px; font-size: .83rem;
+      font-weight: 600; color: var(--text-mid); transition: var(--ease-fast); white-space: nowrap;
+    }
+    .day-tab.active { background: var(--white); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .day-tab.past { opacity: .35; cursor: not-allowed; position: relative; }
+    .day-tab.past::after { content: '✕'; font-size: .55rem; vertical-align: super; margin-left: 3px; }
+    .day-tab.today-tab { opacity: .5; cursor: not-allowed; }
+    .day-tab.today-tab::after { content: 'hoy'; font-size: .6rem; vertical-align: super; margin-left: 3px; color: var(--accent); }
+    .clock-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 28px;
+    }
+    .clock-display {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 50px; padding: 8px 18px;
+      font-size: .82rem; font-weight: 600; color: var(--text-mid);
+      box-shadow: 0 1px 0 var(--border), 0 2px 8px rgba(0,0,0,.05);
+    }
+    .clock-dot { width: 7px; height: 7px; background: var(--primary); border-radius: 50%; animation: blink 2.5s infinite; flex-shrink: 0; }
+    .clock-note {
+      font-size: .78rem; color: var(--text-lt); font-style: italic;
+    }
+    .sched-closed-banner {
+      display: flex; align-items: center; gap: 10px;
+      background: #FDF8F5; border: 1px solid #EDD5BE;
+      border-radius: 12px; padding: 14px 20px; margin-bottom: 0;
+      font-size: .85rem; color: #8A5A35; font-weight: 500;
+    }
+    .table-wrap { overflow-x: auto; border-radius: 20px; box-shadow: 0 1px 0 var(--border), 0 8px 32px rgba(0,0,0,.08); }
+    .h-table { width: 100%; border-collapse: collapse; background: var(--white); }
+    .h-table th { background: var(--text); color: #fff; padding: 16px 22px; font-size: .8rem; font-weight: 600; text-align: left; white-space: nowrap; }
+    .h-table td { padding: 14px 22px; border-bottom: 1px solid var(--border); font-size: .875rem; vertical-align: middle; }
+    .h-table tr:last-child td { border-bottom: none; }
+    .h-table tr:hover td { background: var(--bg); }
+    .slot { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 8px; font-size: .78rem; font-weight: 700; }
+    .slot-g { background: var(--primary-lt); color: var(--primary-dk); }
+    .slot-a { background: var(--accent-lt); color: #7A3E14; }
+    .time-col { font-weight: 700; color: var(--text-mid); font-size: .8rem; white-space: nowrap; }
+
+    /* ─── RESERVA ─── */
+    .reserva-bg { background: var(--bg-alt); }
+    .res-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 48px; gap: 0; overflow-x: auto; }
+    .res-tab {
+      padding: 15px 28px; font-size: .93rem; font-weight: 700;
+      color: var(--text-lt); position: relative; transition: color var(--ease-fast); white-space: nowrap;
+    }
+    .res-tab::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+      height: 2px; background: var(--text); transform: scaleX(0);
+      transition: transform .4s cubic-bezier(.22,1,.36,1);
+    }
+    .res-tab.active { color: var(--text); }
+    .res-tab.active::after { transform: scaleX(1); }
+    .res-content { display: none; }
+    .res-content.active { display: block; }
+    .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .res-info h3 { font-size: 1.8rem; font-weight: 900; letter-spacing: -.03em; margin-bottom: 16px; line-height: 1.15; }
+    .res-info p { color: var(--text-mid); line-height: 1.75; margin-bottom: 30px; }
+    .ben-list { display: flex; flex-direction: column; gap: 14px; }
+    .ben { display: flex; align-items: center; gap: 13px; font-size: .875rem; color: var(--text-mid); }
+    .ben-icon { width: 34px; height: 34px; background: var(--white); border-radius: 10px; box-shadow: 0 1px 0 var(--border), 0 2px 8px rgba(0,0,0,.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    /* ─── FORM ─── */
+    .form-card { background: var(--white); border-radius: 28px; padding: 44px; box-shadow: 0 1px 0 var(--border), 0 8px 40px rgba(0,0,0,.08); }
+    .form-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 30px; }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: .8rem; font-weight: 700; color: var(--text); margin-bottom: 7px; letter-spacing: .01em; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 12px 16px; border: 1.5px solid var(--border);
+      border-radius: 12px; font-family: inherit; font-size: .875rem;
+      color: var(--text); background: var(--bg); transition: border-color .3s ease, box-shadow .3s ease; outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(110,155,115,.14); background: var(--white);
+    }
+    .form-textarea { min-height: 96px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-submit { width: 100%; margin-top: 8px; justify-content: center; }
+
+    /* ─── PRECIOS ─── */
+    .precios-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 28px; max-width: 860px; margin: 0 auto; }
+    .precio-card {
+      background: var(--white); border-radius: 28px; padding: 48px 40px;
+      box-shadow: 0 1px 0 var(--border), 0 8px 40px rgba(0,0,0,.07);
+      position: relative; transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s cubic-bezier(.22,1,.36,1);
+      display: flex; flex-direction: column;
+    }
+    .precio-card:hover { transform: translateY(-10px); box-shadow: 0 1px 0 var(--border), 0 28px 64px rgba(0,0,0,.14); }
+    .precio-card.featured { background: var(--text); }
+    .pc-badge {
+      position: absolute; top: -13px; left: 40px;
+      background: var(--primary); color: #fff; font-size: .72rem;
+      font-weight: 800; padding: 5px 16px; border-radius: 50px; letter-spacing: .04em;
+    }
+    .pc-name { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-lt); margin-bottom: 16px; }
+    .featured .pc-name { color: rgba(255,255,255,.4); }
+    .pc-price { font-size: 3.6rem; font-weight: 900; letter-spacing: -.05em; line-height: 1; color: var(--text); }
+    .featured .pc-price { color: #fff; }
+    .pc-price sup { font-size: 1.5rem; vertical-align: super; margin-top: .4rem; font-weight: 700; }
+    .pc-period { font-size: .875rem; color: var(--text-lt); margin: 8px 0 18px; }
+    .featured .pc-period { color: rgba(255,255,255,.4); }
+    .pc-desc { font-size: .9rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 28px; }
+    .featured .pc-desc { color: rgba(255,255,255,.6); }
+    .pc-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 26px; }
+    .featured .pc-divider { border-color: rgba(255,255,255,.12); }
+    .pc-feats { display: flex; flex-direction: column; gap: 11px; flex: 1; margin-bottom: 36px; }
+    .pc-feat { display: flex; align-items: flex-start; gap: 11px; font-size: .875rem; color: var(--text-mid); }
+    .featured .pc-feat { color: rgba(255,255,255,.72); }
+    .pc-check { flex-shrink: 0; margin-top: 1px; }
+    .pc-cta .btn { width: 100%; justify-content: center; }
+    .featured .btn-dark { background: #fff; color: var(--text); border-color: #fff; }
+    .featured .btn-dark:hover { background: #f0eeea; }
+
+    /* ─── CONTACTO ─── */
+    .contacto-bg { background: var(--bg-alt); }
+    .cont-grid { display: grid; grid-template-columns: 1fr 1.55fr; gap: 64px; align-items: start; }
+    .cont-info h3 { font-size: 1.8rem; font-weight: 900; letter-spacing: -.03em; margin-bottom: 16px; line-height: 1.15; }
+    .cont-info > p { color: var(--text-mid); line-height: 1.75; margin-bottom: 36px; }
+    .cont-items { display: flex; flex-direction: column; gap: 22px; }
+    .cont-item { display: flex; align-items: flex-start; gap: 16px; }
+    .cont-icon { width: 46px; height: 46px; background: var(--white); border-radius: 14px; box-shadow: 0 1px 0 var(--border), 0 2px 10px rgba(0,0,0,.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cont-lbl { font-size: .7rem; font-weight: 700; color: var(--text-lt); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 3px; }
+    .cont-val { font-size: .93rem; font-weight: 500; line-height: 1.5; }
+    .cont-val a { color: var(--primary); transition: color var(--ease-fast); }
+    .cont-val a:hover { color: var(--primary-dk); }
+    .map-wrap { margin-top: 30px; height: 196px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--text); color: #fff; padding: 64px 0 36px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 52px; }
+    .footer-logo { font-size: 1.4rem; font-weight: 900; letter-spacing: -.03em; display: block; margin-bottom: 16px; }
+    .footer-logo em { font-style: normal; color: var(--primary); }
+    .footer-brand p { font-size: .855rem; color: rgba(255,255,255,.4); line-height: 1.75; max-width: 280px; }
+    .footer-col h4 { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 18px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 11px; }
+    .footer-col ul a { font-size: .875rem; color: rgba(255,255,255,.55); transition: color var(--ease-fast); }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.08); font-size: .78rem; color: rgba(255,255,255,.25); }
+
+    /* ─── MODAL ─── */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      backdrop-filter: blur(6px); z-index: 2000;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s ease;
+    }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      background: var(--white); border-radius: 28px; padding: 48px 40px;
+      max-width: 480px; width: 100%; position: relative;
+      transform: translateY(24px) scale(.97); transition: transform .5s cubic-bezier(.22,1,.36,1);
+    }
+    .overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-x { position: absolute; top: 18px; right: 18px; background: var(--bg-alt); width: 32px; height: 32px; border-radius: 50%; font-size: .9rem; display: flex; align-items: center; justify-content: center; color: var(--text-mid); transition: background .2s; }
+    .modal-x:hover { background: var(--border); }
+    .modal-ico { width: 60px; height: 60px; background: var(--primary-lt); border-radius: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+    .modal h3 { font-size: 1.45rem; font-weight: 900; letter-spacing: -.02em; margin-bottom: 10px; }
+    .modal p { color: var(--text-mid); line-height: 1.7; margin-bottom: 24px; }
+    .modal-class-badge { background: var(--primary-lt); border-radius: 10px; padding: 11px 16px; font-size: .875rem; font-weight: 700; color: var(--primary-dk); margin-bottom: 22px; }
+
+    .success { text-align: center; padding: 8px 0; }
+    .success-ico { width: 80px; height: 80px; background: var(--primary-lt); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+
+    /* ─── KEYFRAMES ─── */
+    @keyframes wordUp    { to { transform: translateY(0); } }
+    @keyframes fadeDown  { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeUp    { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes blink     { 0%,100%{opacity:1;}50%{opacity:.3;} }
+    @keyframes lineAnim  { 0%{transform:scaleY(0);transform-origin:top;}49%{transform:scaleY(1);transform-origin:top;}50%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;} }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width:1024px) {
+      .clases-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+    }
+    @media (max-width:768px) {
+      section { padding:72px 0; }
+      .nav-links, .nav-cta { display:none; }
+      .hamburger { display:flex; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .stat:nth-child(2)::after { display:none; }
+      .servicios-grid, .res-grid, .cont-grid { grid-template-columns:1fr; }
+      .precios-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; gap:28px; }
+      .footer-bottom { flex-direction:column; gap:6px; text-align:center; }
+      .form-card { padding:28px 22px; }
+    }
+    @media (max-width:480px) {
+      .hero-title { font-size:2.8rem; }
+      .hero-actions { flex-direction:column; align-items:stretch; }
+      .hero-actions .mag-wrap, .hero-actions .btn { width:100%; justify-content:center; }
+      .clases-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .sched-tabs { gap:6px; }
+      .tab-btn { padding:8px 12px; font-size:.75rem; }
+    }
+    /* iOS safe area (notch/Dynamic Island) */
+    .nav { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    .mobile-menu { padding-bottom: env(safe-area-inset-bottom); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">REPX<em>.</em>STUDIO</a>
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav-cta">
+        <div class="auth-rel" id="authWrap">
+          <button class="btn btn-outline" id="authBtn" onclick="toggleAuthDD()" style="padding:10px 20px;font-size:.83rem">Iniciar sesión</button>
+          <div class="auth-dd" id="authDD"></div>
+        </div>
+        <div class="mag-wrap"><a href="#reserva" class="btn btn-primary" style="padding:10px 22px;font-size:.83rem">Únete</a></div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#servicios" class="mob-link">Servicios</a>
+  <a href="#clases" class="mob-link">Clases</a>
+  <a href="#horarios" class="mob-link">Horarios</a>
+  <a href="#precios" class="mob-link">Precios</a>
+  <a href="#contacto" class="mob-link">Contacto</a>
+  <div style="display:flex;flex-direction:column;gap:12px;align-items:center;width:100%;padding:0 32px">
+    <div class="mag-wrap" style="width:100%"><a href="#reserva" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Únete ahora</a></div>
+    <button class="btn btn-outline" style="width:100%;justify-content:center" id="mobAuthBtn" onclick="closeMob();setTimeout(()=>toggleAuthDD(),100)">Iniciar sesión</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="container">
+    <div class="hero-content" id="heroContent">
+      <div class="hero-pill">
+        <span class="pill-dot" id="pillDot"></span>
+        Vic, Barcelona &nbsp;·&nbsp; <span id="openStatus">Abierto ahora</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="word-row"><span class="word-inner w1">Entrena con</span></span>
+        <span class="word-row"><span class="word-inner hl w2">propósito.</span></span>
+      </h1>
+      <p class="hero-sub">
+        REPX Studio es tu espacio de entrenamiento en Vic. Sala de máquinas de última generación y clases dirigidas para todos los niveles.
+      </p>
+      <div class="hero-actions">
+        <div class="mag-wrap">
+          <a href="#reserva" class="btn btn-primary btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Reservar clase
+          </a>
+        </div>
+        <div class="mag-wrap">
+          <a href="#servicios" class="btn btn-ghost btn-lg">
+            Descubrir más
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="stat-num"><span class="counter" data-target="350">0</span><em>+</em></div>
+        <div class="stat-lbl">Miembros activos</div>
+      </div>
+      <div class="stat reveal d1">
+        <div class="stat-num"><span class="counter" data-target="8">0</span></div>
+        <div class="stat-lbl">Disciplinas de clase</div>
+      </div>
+      <div class="stat reveal d2">
+        <div class="stat-num"><span class="counter" data-target="25">0</span><em>+</em></div>
+        <div class="stat-lbl">Clases semanales</div>
+      </div>
+      <div class="stat reveal d3">
+        <div class="stat-num"><span class="counter" data-target="5">0</span><em> años</em></div>
+        <div class="stat-lbl">De experiencia</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Nuestros espacios</span>
+      <h2 class="section-title">Todo lo que necesitas<br>en un solo lugar</h2>
+      <p class="section-sub">Dos zonas diferenciadas para que entrenes como quieras, cuando quieras.</p>
+    </div>
+    <div class="servicios-grid">
+
+      <!-- SALA DE MÁQUINAS -->
+      <div class="serv-card reveal d1">
+        <div class="serv-visual sv-machines">
+          <svg class="serv-svg" width="220" height="160" viewBox="0 0 220 160" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Barbell -->
+            <line x1="40" y1="80" x2="180" y2="80" stroke-width="6"/>
+            <rect x="10" y="52" width="30" height="56" rx="14" stroke-width="5"/>
+            <rect x="180" y="52" width="30" height="56" rx="14" stroke-width="5"/>
+            <rect x="43" y="60" width="18" height="40" rx="7" stroke-width="4"/>
+            <rect x="159" y="60" width="18" height="40" rx="7" stroke-width="4"/>
+            <!-- Dumbbell -->
+            <line x1="60" y1="130" x2="100" y2="130" stroke-width="4"/>
+            <rect x="46" y="120" width="14" height="20" rx="5" stroke-width="3.5"/>
+            <rect x="100" y="120" width="14" height="20" rx="5" stroke-width="3.5"/>
+            <rect x="63" y="123" width="10" height="14" rx="3" stroke-width="3"/>
+            <rect x="87" y="123" width="10" height="14" rx="3" stroke-width="3"/>
+            <!-- Circles weight plates -->
+            <circle cx="170" cy="125" r="22" stroke-width="3.5"/>
+            <circle cx="170" cy="125" r="14" stroke-width="2"/>
+            <circle cx="170" cy="125" r="5" stroke-width="2.5"/>
+          </svg>
+          <div class="serv-label">
+            <h3>Sala de Máquinas</h3>
+            <p>Equipamiento de última generación</p>
+          </div>
+        </div>
+        <div class="serv-body">
+          <div class="serv-feats">
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Cardio completo: cintas, elípticas, bikes y remos
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Zona de peso libre y musculación completa
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Acceso libre incluido en todos los planes
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Vestuarios y taquillas equipados
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Asesoramiento personalizado de entrenamiento
+            </div>
+          </div>
+          <div class="mag-wrap"><a href="#reserva" class="btn btn-primary">Organizar mis sesiones
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a></div>
+        </div>
+      </div>
+
+      <!-- CLASES DIRIGIDAS -->
+      <div class="serv-card reveal d2">
+        <div class="serv-visual sv-clases">
+          <svg class="serv-svg" width="200" height="170" viewBox="0 0 200 170" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Person 1 - arms up -->
+            <circle cx="60" cy="28" r="13" stroke-width="4"/>
+            <line x1="60" y1="41" x2="60" y2="95" stroke-width="4"/>
+            <line x1="60" y1="95" x2="38" y2="130" stroke-width="4"/>
+            <line x1="60" y1="95" x2="82" y2="130" stroke-width="4"/>
+            <line x1="60" y1="60" x2="28" y2="44" stroke-width="4"/>
+            <line x1="60" y1="60" x2="92" y2="44" stroke-width="4"/>
+            <!-- Person 2 - different pose -->
+            <circle cx="148" cy="28" r="13" stroke-width="4"/>
+            <line x1="148" y1="41" x2="148" y2="95" stroke-width="4"/>
+            <line x1="148" y1="95" x2="124" y2="140" stroke-width="4"/>
+            <line x1="148" y1="95" x2="172" y2="140" stroke-width="4"/>
+            <line x1="148" y1="58" x2="118" y2="76" stroke-width="4"/>
+            <line x1="148" y1="58" x2="178" y2="68" stroke-width="4"/>
+            <!-- Flow lines -->
+            <path d="M90 150 Q104 135 118 150" stroke-width="2.5" fill="none"/>
+          </svg>
+          <div class="serv-label">
+            <h3>Clases Dirigidas</h3>
+            <p>8 disciplinas, instructores certificados</p>
+          </div>
+        </div>
+        <div class="serv-body">
+          <div class="serv-feats">
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Pilates, Yoga, Stretching y movilidad
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              BodyAttack, Zumba, HIIT, Box Fit, Spinning
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Instructores certificados y motivadores
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Adaptadas a todos los niveles
+            </div>
+            <div class="serv-feat">
+              <div class="feat-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Reserva online con confirmación instantánea
+            </div>
+          </div>
+          <div class="mag-wrap"><a href="#horarios" class="btn btn-accent">Ver horario y reservar
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLASES -->
+<section id="clases" class="clases-bg">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Clases dirigidas</span>
+      <h2 class="section-title">Encuentra tu clase ideal</h2>
+      <p class="section-sub">Del relax del yoga a la intensidad del HIIT. Una clase para cada objetivo.</p>
+    </div>
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all">Todas</button>
+      <button class="filter-btn" data-filter="bienestar">Bienestar</button>
+      <button class="filter-btn" data-filter="cardio">Cardio</button>
+      <button class="filter-btn" data-filter="fuerza">Fuerza</button>
+    </div>
+    <div class="clases-grid">
+
+      <div class="clase-card reveal d1" data-cat="bienestar">
+        <div class="clase-top ct-pl">
+          <span class="clase-letter">PL</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="20" x2="20" y2="20"/>
+              <path d="M12 4 Q8 8 4 12 Q8 14 12 14 Q16 14 20 12 Q16 8 12 4z"/>
+              <line x1="12" y1="14" x2="12" y2="20"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">Pilates</div>
+          <div class="clase-desc">Fortalece el core y mejora la postura con ejercicios de precisión.</div>
+          <div class="clase-tags"><span class="ctag ctag-g">Bienestar</span><span class="ctag ctag-g">Core</span></div>
+        </div>
+      </div>
+
+      <div class="clase-card reveal d2" data-cat="cardio">
+        <div class="clase-top ct-ba">
+          <span class="clase-letter">BA</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">BodyAttack</div>
+          <div class="clase-desc">Cardio explosivo con coreografías deportivas de alta energía.</div>
+          <div class="clase-tags"><span class="ctag ctag-a">Cardio</span><span class="ctag ctag-a">Intenso</span></div>
+        </div>
+      </div>
+
+      <div class="clase-card reveal d3" data-cat="bienestar">
+        <div class="clase-top ct-yo">
+          <span class="clase-letter">YO</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="12" y1="2" x2="12" y2="8"/>
+              <line x1="12" y1="16" x2="12" y2="22"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">Yoga</div>
+          <div class="clase-desc">Equilibra cuerpo y mente, mejora flexibilidad y gestiona el estrés.</div>
+          <div class="clase-tags"><span class="ctag ctag-g">Bienestar</span><span class="ctag ctag-g">Mente</span></div>
+        </div>
+      </div>
+
+      <div class="clase-card reveal d4" data-cat="cardio">
+        <div class="clase-top ct-zu">
+          <span class="clase-letter">ZU</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">Zumba</div>
+          <div class="clase-desc">Ritmos latinos, mucho movimiento y calorías que se van sin notarlo.</div>
+          <div class="clase-tags"><span class="ctag ctag-a">Cardio</span><span class="ctag ctag-a">Baile</span></div>
+        </div>
+      </div>
+
+      <div class="clase-card reveal d1" data-cat="cardio">
+        <div class="clase-top ct-sp">
+          <span class="clase-letter">SP</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="3"/>
+              <line x1="12" y1="2" x2="12" y2="5"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="5" y2="12"/>
+              <line x1="19" y1="12" x2="22" y2="12"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">Spinning</div>
+          <div class="clase-desc">Ciclismo indoor intenso para construir resistencia cardiovascular.</div>
+          <div class="clase-tags"><span class="ctag ctag-b">Cardio</span><span class="ctag ctag-b">Resistencia</span></div>
+        </div>
+      </div>
+
+      <div class="clase-card reveal d2" data-cat="fuerza">
+        <div class="clase-top ct-hi">
+          <span class="clase-letter">HI</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a7 7 0 00-7 7c0 3.2 1.8 5.7 3 7a4 4 0 108 0c1.2-1.3 3-3.8 3-7a7 7 0 00-7-7z"/>
+              <path d="M9 17.5V20a3 3 0 006 0v-2.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">HIIT</div>
+          <div class="clase-desc">Intervalos de alta intensidad. Máxima quema de grasa en mínimo tiempo.</div>
+          <div class="clase-tags"><span class="ctag ctag-a">Fuerza</span><span class="ctag ctag-a">Intenso</span></div>
+        </div>
+      </div>
+
+      <div class="clase-card reveal d3" data-cat="bienestar">
+        <div class="clase-top ct-st">
+          <span class="clase-letter">ST</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="5" r="2"/>
+              <line x1="12" y1="7" x2="12" y2="14"/>
+              <line x1="4" y1="10" x2="20" y2="10"/>
+              <line x1="12" y1="14" x2="6" y2="20"/>
+              <line x1="12" y1="14" x2="18" y2="20"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">Stretching</div>
+          <div class="clase-desc">Movilidad y recuperación activa. Esencial para entrenar con continuidad.</div>
+          <div class="clase-tags"><span class="ctag ctag-g">Bienestar</span><span class="ctag ctag-g">Recuperación</span></div>
+        </div>
+      </div>
+
+      <div class="clase-card reveal d4" data-cat="fuerza">
+        <div class="clase-top ct-bf">
+          <span class="clase-letter">BF</span>
+          <div class="clase-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a4 4 0 00-8 0v4h8V8z"/>
+              <rect x="6" y="12" width="12" height="7" rx="2"/>
+              <line x1="10" y1="19" x2="10" y2="22"/>
+              <line x1="14" y1="19" x2="14" y2="22"/>
+            </svg>
+          </div>
+        </div>
+        <div class="clase-body">
+          <div class="clase-name">Box Fit</div>
+          <div class="clase-desc">Técnica de boxeo para fitness. Tonifica, coordina y libera tensión.</div>
+          <div class="clase-tags"><span class="ctag ctag-g">Fuerza</span><span class="ctag ctag-g">Coordinación</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section id="horarios" class="horario">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Horario semanal</span>
+      <h2 class="section-title">Planifica tu semana</h2>
+      <p class="section-sub">Elige el día, encuentra tu clase y reserva tu plaza en segundos.</p>
+    </div>
+    <div class="clock-bar reveal">
+      <div class="clock-display">
+        <span class="clock-dot"></span>
+        <span id="clockText">—</span>
+      </div>
+      <span class="clock-note" id="clockNote">Las reservas cierran el día anterior a la clase.</span>
+    </div>
+    <div class="day-tabs reveal" id="dayTabs">
+      <button class="day-tab" data-day="lunes">Lunes</button>
+      <button class="day-tab" data-day="martes">Martes</button>
+      <button class="day-tab" data-day="miercoles">Miércoles</button>
+      <button class="day-tab" data-day="jueves">Jueves</button>
+      <button class="day-tab" data-day="viernes">Viernes</button>
+      <button class="day-tab" data-day="sabado">Sábado</button>
+    </div>
+    <div id="schedClosedBanner" class="sched-closed-banner reveal" style="display:none;margin-bottom:16px"></div>
+    <div class="table-wrap reveal">
+      <table class="h-table">
+        <thead><tr>
+          <th>Hora</th><th>Clase</th><th>Instructor/a</th><th>Plazas</th><th>Acción</th>
+        </tr></thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section id="reserva" class="reserva-bg">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Tu espacio</span>
+      <h2 class="section-title">Empieza hoy mismo</h2>
+      <p class="section-sub">Reserva tu clase, planifica tus sesiones o únete al equipo REPX.</p>
+    </div>
+    <div class="reveal">
+      <div class="res-tabs">
+        <button class="res-tab active" data-tab="reservar">Reservar clase</button>
+        <button class="res-tab" data-tab="maquinas">Organizar sesión en sala</button>
+        <button class="res-tab" data-tab="alta">Alta como socio</button>
+      </div>
+
+      <div class="res-content active" id="tab-reservar">
+        <div class="res-grid">
+          <div class="res-info">
+            <h3>Reserva tu plaza en la clase que quieras</h3>
+            <p>Elige la clase, el día y el horario. Recibirás confirmación inmediata por email.</p>
+            <div class="ben-list">
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>Confirmación instantánea por email</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>Cancela hasta 2h antes sin penalización</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>Recordatorio antes de la clase</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg></div>Lista de espera si hay lleno</div>
+            </div>
+          </div>
+          <div class="form-card">
+            <div class="form-title">Formulario de reserva</div>
+            <form onsubmit="handleForm(event,'reserva')">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Nombre</label><input type="text" class="form-input" placeholder="Tu nombre" required></div>
+                <div class="form-group"><label class="form-label">Apellidos</label><input type="text" class="form-input" placeholder="Tus apellidos" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="tu@email.com" required></div>
+              <div class="form-group"><label class="form-label">Teléfono</label><input type="tel" class="form-input" placeholder="666 000 000"></div>
+              <div class="form-group">
+                <label class="form-label">Clase</label>
+                <select class="form-select" required>
+                  <option value="">Selecciona una clase</option>
+                  <option>Pilates</option><option>BodyAttack</option><option>Yoga</option>
+                  <option>Zumba</option><option>Spinning</option><option>HIIT</option>
+                  <option>Stretching</option><option>Box Fit</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Día</label>
+                  <select class="form-select" required>
+                    <option value="">Selecciona</option>
+                    <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+                    <option>Jueves</option><option>Viernes</option><option>Sábado</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Horario</label>
+                  <select class="form-select" required>
+                    <option value="">Selecciona</option>
+                    <option>07:00</option><option>09:00</option><option>10:30</option>
+                    <option>18:00</option><option>19:30</option><option>20:30</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mag-wrap" style="display:block"><button type="submit" class="btn btn-primary btn-lg form-submit">Confirmar reserva</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-content" id="tab-maquinas">
+        <div class="res-grid">
+          <div class="res-info">
+            <h3>Organiza tus sesiones en sala</h3>
+            <p>Cuéntanos tus objetivos. Nuestro equipo te preparará un plan de entrenamiento totalmente personalizado.</p>
+            <div class="ben-list">
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7M17 14v7"/></svg></div>Plan de entrenamiento personalizado</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>Seguimiento continuo del equipo</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>Registro de tu evolución</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>Objetivos claros y medibles</div>
+            </div>
+          </div>
+          <div class="form-card">
+            <div class="form-title">Planifica tu sesión</div>
+            <form onsubmit="handleForm(event,'sesion')">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Nombre</label><input type="text" class="form-input" placeholder="Tu nombre" required></div>
+                <div class="form-group"><label class="form-label">Apellidos</label><input type="text" class="form-input" placeholder="Tus apellidos" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="tu@email.com" required></div>
+              <div class="form-group">
+                <label class="form-label">Objetivo principal</label>
+                <select class="form-select" required>
+                  <option value="">Selecciona tu objetivo</option>
+                  <option>Perder peso / Definición</option><option>Ganar masa muscular</option>
+                  <option>Mejorar resistencia cardiovascular</option><option>Rehabilitación / Lesión</option>
+                  <option>Mantenimiento general</option><option>Preparación para competición</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nivel de experiencia</label>
+                <select class="form-select" required>
+                  <option value="">Selecciona tu nivel</option>
+                  <option>Principiante (menos de 6 meses)</option>
+                  <option>Intermedio (6 meses – 2 años)</option>
+                  <option>Avanzado (más de 2 años)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Días disponibles por semana</label>
+                <select class="form-select"><option>2–3 días</option><option>4–5 días</option><option>6–7 días</option></select>
+              </div>
+              <div class="form-group"><label class="form-label">Comentarios</label><textarea class="form-textarea" placeholder="Lesiones, restricciones, preferencias..."></textarea></div>
+              <div class="mag-wrap" style="display:block"><button type="submit" class="btn btn-primary btn-lg form-submit">Solicitar plan personalizado</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-content" id="tab-alta">
+        <div class="res-grid">
+          <div class="res-info">
+            <h3>Únete a la familia REPX</h3>
+            <p>Hazte socio hoy y empieza a entrenar mañana. Sin permanencia, sin letra pequeña. Solo resultados.</p>
+            <div class="ben-list">
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="5 12 10 17 20 7"/></svg></div>Alta completada en menos de 24h</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>Sin permanencia mínima</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div>Primera semana de prueba gratis</div>
+              <div class="ben"><div class="ben-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>Te llamamos para completar el proceso</div>
+            </div>
+          </div>
+          <div class="form-card">
+            <div class="form-title">Formulario de alta</div>
+            <form id="formAlta" onsubmit="handleAlta(event)">
+              <!-- HONEYPOT anti-bot (oculto, no tocarlo) -->
+              <div style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true">
+                <input type="text" name="website" id="altaHoneypot" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Nombre</label><input id="altaNombre" type="text" class="form-input" placeholder="Tu nombre" autocomplete="given-name" required></div>
+                <div class="form-group"><label class="form-label">Apellidos</label><input id="altaApellidos" type="text" class="form-input" placeholder="Tus apellidos" autocomplete="family-name" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Email</label><input id="altaEmail" type="email" class="form-input" placeholder="tu@email.com" autocomplete="email" required></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Contraseña</label><input id="altaPassword" type="password" class="form-input" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required></div>
+                <div class="form-group"><label class="form-label">Confirma contraseña</label><input id="altaPasswordConfirm" type="password" class="form-input" placeholder="Repite la contraseña" autocomplete="new-password" required></div>
+              </div>
+              <div class="form-group"><label class="form-label">Teléfono</label><input id="altaTelefono" type="tel" class="form-input" placeholder="666 000 000" autocomplete="tel" required></div>
+              <div class="form-group"><label class="form-label">Fecha de nacimiento</label><input id="altaFecha" type="date" class="form-input" required></div>
+              <div class="form-group">
+                <label class="form-label">Plan de interés</label>
+                <select id="altaPlan" class="form-select" required>
+                  <option value="">Selecciona un plan</option>
+                  <option>Plan Básico – €40/mes (Sala + Clases)</option>
+                  <option>Plan Studio – €65/mes (Todo incluido)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">¿Cómo nos conociste?</label>
+                <select id="altaConocer" class="form-select">
+                  <option value="">Selecciona</option>
+                  <option>Redes sociales</option><option>Recomendación de un amigo</option>
+                  <option>Google</option><option>Pasé por delante</option><option>Otro</option>
+                </select>
+              </div>
+              <p id="altaError" style="display:none;color:#C05050;font-size:.82rem;margin-bottom:12px;font-weight:500"></p>
+              <div class="mag-wrap" style="display:block"><button type="submit" id="altaBtn" class="btn btn-primary btn-lg form-submit">Solicitar alta</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">Planes y tarifas</span>
+      <h2 class="section-title">Dos planes.<br>Una decisión sencilla.</h2>
+      <p class="section-sub">Sin permanencia, sin compromisos ocultos. Solo entrena.</p>
+    </div>
+    <div class="precios-grid">
+
+      <div class="precio-card reveal d1">
+        <div class="pc-name">Plan Básico</div>
+        <div class="pc-price">40<sup>€</sup></div>
+        <div class="pc-period">/ mes · sin permanencia</div>
+        <div class="pc-desc">Todo lo esencial para entrenar sin límites: sala de máquinas y acceso a todas las clases dirigidas.</div>
+        <hr class="pc-divider">
+        <ul class="pc-feats">
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Sala de máquinas ilimitada
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Clases dirigidas ilimitadas
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Acceso en horario completo
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Vestuarios y taquillas
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Reservas online
+          </li>
+          <li class="pc-feat" style="opacity:.32">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Entrenador personal
+          </li>
+        </ul>
+        <div class="pc-cta">
+          <div class="mag-wrap" style="display:block"><a href="#reserva" class="btn btn-outline" style="justify-content:center;width:100%">Empezar ahora</a></div>
+        </div>
+      </div>
+
+      <div class="precio-card featured reveal d2">
+        <div class="pc-badge">Experiencia completa</div>
+        <div class="pc-name">Plan Studio</div>
+        <div class="pc-price">65<sup>€</sup></div>
+        <div class="pc-period">/ mes · sin permanencia</div>
+        <div class="pc-desc">La experiencia REPX al completo. Entrenador personal, sala de masajes y seguimiento nutricional incluidos.</div>
+        <hr class="pc-divider">
+        <ul class="pc-feats">
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DC884" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Todo del Plan Básico incluido
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DC884" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            2 sesiones de entrenador personal / mes
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DC884" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Acceso a sala de masajes y recuperación
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DC884" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Plan nutricional personalizado
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DC884" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Evaluación física mensual
+          </li>
+          <li class="pc-feat">
+            <svg class="pc-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DC884" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Reserva prioritaria + toalla incluida
+          </li>
+        </ul>
+        <div class="pc-cta">
+          <div class="mag-wrap" style="display:block"><a href="#reserva" class="btn btn-dark" style="justify-content:center;width:100%">Empezar ahora</a></div>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:28px;font-size:.82rem;color:var(--text-lt)">
+      Primera semana gratis · Sin permanencia · Cancelación en cualquier momento
+    </p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto-bg">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Contacto</span>
+      <h2 class="section-title">¿Tienes dudas?<br>Estamos aquí para ti.</h2>
+    </div>
+    <div class="cont-grid">
+      <div class="cont-info reveal">
+        <p>Visítanos, escríbenos o llámanos. Estaremos encantados de atenderte y resolver cualquier pregunta.</p>
+        <div class="cont-items">
+          <div class="cont-item">
+            <div class="cont-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cont-lbl">Dirección</div>
+              <div class="cont-val">Rambla del Carme<br>08500 Vic, Barcelona</div>
+            </div>
+          </div>
+          <div class="cont-item">
+            <div class="cont-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cont-lbl">Teléfono</div>
+              <div class="cont-val"><a href="tel:+34696901603">696 90 16 03</a></div>
+            </div>
+          </div>
+          <div class="cont-item">
+            <div class="cont-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cont-lbl">Email</div>
+              <div class="cont-val"><a href="mailto:carlesbadiaz@gmail.com">carlesbadiaz@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="cont-item">
+            <div class="cont-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="cont-lbl">Horario</div>
+              <div class="cont-val">Lun–Vie: 7:00–22:00<br>Sábado: 8:00–20:00 · Domingo: 9:00–14:00</div>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://maps.google.com/maps?q=Rambla+del+Carme+Vic+Barcelona&output=embed" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="form-card reveal d1">
+        <div class="form-title">Envíanos un mensaje</div>
+        <form onsubmit="handleForm(event,'contacto')">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Nombre</label><input type="text" class="form-input" placeholder="Tu nombre" required></div>
+            <div class="form-group"><label class="form-label">Apellidos</label><input type="text" class="form-input" placeholder="Tus apellidos"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="tu@email.com" required></div>
+          <div class="form-group"><label class="form-label">Teléfono (opcional)</label><input type="tel" class="form-input" placeholder="666 000 000"></div>
+          <div class="form-group">
+            <label class="form-label">Asunto</label>
+            <select class="form-select">
+              <option>Información general</option><option>Precios y planes</option>
+              <option>Clases dirigidas</option><option>Alta como socio</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Mensaje</label><textarea class="form-textarea" placeholder="¿En qué podemos ayudarte?" required></textarea></div>
+          <div class="mag-wrap" style="display:block"><button type="submit" class="btn btn-primary btn-lg form-submit">Enviar mensaje</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">REPX<em>.</em>STUDIO</span>
+        <p>Tu espacio de entrenamiento en Vic, Barcelona. Sala de máquinas y clases dirigidas para todos los objetivos y niveles.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Sala de Máquinas</a></li>
+          <li><a href="#clases">Clases Dirigidas</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#reserva">Reservas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gimnasio</h4>
+        <ul>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#reserva">Alta como socio</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+34696901603">696 90 16 03</a></li>
+          <li><a href="mailto:carlesbadiaz@gmail.com">carlesbadiaz@gmail.com</a></li>
+          <li><a href="#contacto">Rambla del Carme, Vic</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 REPX Studio. Todos los derechos reservados.</span>
+      <span>Hecho con cuidado en Vic, Barcelona</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div class="admin-title">Panel de administración</div>
+      <button onclick="closeAdmin()" style="background:none;border:none;cursor:pointer;font-size:1.1rem;padding:4px 8px">✕</button>
+    </div>
+    <div class="admin-count" id="adminCount"></div>
+    <div id="adminUserList"></div>
+  </div>
+</div>
+
+<!-- MODAL BOOKING -->
+<div class="overlay" id="overlayBook">
+  <div class="modal">
+    <button class="modal-x" onclick="closeOverlay('overlayBook')">✕</button>
+    <div class="modal-ico">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </div>
+    <h3>Reservar plaza</h3>
+    <div class="modal-class-badge" id="bookClassName">Pilates — 09:00–10:00</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      <span id="bookSpots" style="font-size:.83rem;font-weight:600;color:var(--text-mid)">0/15 · quedan 15 plazas</span>
+    </div>
+    <p style="margin-bottom:20px">Introduce tu nombre para reservar tu plaza. Se asociará a tu cuenta cuando te registres.</p>
+    <form onsubmit="confirmBook(event)">
+      <div class="form-group">
+        <label class="form-label">Tu nombre</label>
+        <input type="text" id="bookNameInput" class="form-input" placeholder="Nombre y apellidos" autocomplete="name" required>
+      </div>
+      <p id="bookError" style="display:none;color:#C05050;font-size:.82rem;margin-bottom:12px;font-weight:500">Por favor, introduce tu nombre.</p>
+      <div class="mag-wrap" style="display:block"><button type="submit" class="btn btn-primary btn-lg form-submit">Confirmar reserva</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL SUCCESS -->
+<div class="overlay" id="overlayOk">
+  <div class="modal">
+    <button class="modal-x" onclick="closeOverlay('overlayOk')">✕</button>
+    <div class="success">
+      <div class="success-ico">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dk)" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 id="okTitle">¡Confirmado!</h3>
+      <p id="okMsg">Hemos recibido tu solicitud. Recibirás un email de confirmación en breve.</p>
+      <div class="mag-wrap"><a href="#" class="btn btn-primary" onclick="closeOverlay('overlayOk');return false">Perfecto, gracias</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CANVAS PARTICLES ── */
+(function(){
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let pts = [], W, H;
+  function resize(){ W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+  class Pt {
+    constructor(){ this.reset(true); }
+    reset(init){
+      this.x = Math.random()*W; this.y = Math.random()*H;
+      this.r = Math.random()*2+.6;
+      this.vx = (Math.random()-.5)*.5; this.vy = (Math.random()-.5)*.5;
+      this.o = Math.random()*.3+.04;
+    }
+    tick(){ this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset(); }
+    draw(){ ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=`rgba(168,213,172,${this.o})`; ctx.fill(); }
+  }
+  function init(){ resize(); pts=Array.from({length:65},()=>new Pt()); }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.strokeStyle=`rgba(168,213,172,${.09*(1-d/120)})`; ctx.lineWidth=1; ctx.stroke(); }
+    }
+    pts.forEach(p=>{ p.tick(); p.draw(); });
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize', init);
+  init(); frame();
+})();
+
+/* ── HERO PARALLAX ── */
+const heroContent = document.getElementById('heroContent');
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  if(y < window.innerHeight){
+    heroContent.style.transform = `translateY(${y * .18}px)`;
+    heroContent.style.opacity = 1 - (y / window.innerHeight * 1.4);
+  }
+}, {passive: true});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+}, {passive: true});
+
+/* ── MOBILE MENU ── */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+function closeMob(){ mob.classList.remove('open'); }
+ham.addEventListener('click', ()=> mob.classList.add('open'));
+document.getElementById('mobileClose').addEventListener('click', closeMob);
+document.querySelectorAll('.mob-link,.mobile-menu .btn').forEach(l=> l.addEventListener('click', closeMob));
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.mag-wrap').forEach(wrap => {
+  const btn = wrap.querySelector('.btn');
+  if (!btn) return;
+  wrap.addEventListener('mousemove', e => {
+    const r = wrap.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * .38;
+    const y = (e.clientY - r.top - r.height / 2) * .38;
+    wrap.style.transform = `translate(${x}px,${y}px)`;
+    if (btn) btn.style.transform = `translate(${x * -.15}px,${y * -.15}px)`;
+  });
+  wrap.addEventListener('mouseleave', () => {
+    wrap.style.transform = '';
+    if (btn) btn.style.transform = '';
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
+}, { threshold:.1, rootMargin:'0px 0px -48px 0px' });
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+/* ── COUNTER ── */
+function runCounter(el){
+  const tgt=+el.dataset.target, dur=2000, t0=performance.now();
+  (function tick(now){
+    const p=Math.min((now-t0)/dur,1), ease=1-Math.pow(1-p,4);
+    el.textContent=Math.floor(ease*tgt);
+    if(p<1) requestAnimationFrame(tick); else el.textContent=tgt;
+  })(t0);
+}
+const cIO = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('.counter').forEach(runCounter); cIO.unobserve(e.target); }});
+},{threshold:.6});
+const statsEl=document.querySelector('.stats');
+if(statsEl) cIO.observe(statsEl);
+
+/* ── CLASS FILTER ── */
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=> b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.clase-card').forEach((c,i)=>{
+      const show = f==='all'||c.dataset.cat===f;
+      if(show){
+        c.style.display='';
+        c.style.opacity='0'; c.style.transform='translateY(14px) scale(.98)';
+        setTimeout(()=>{ c.style.transition='opacity .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1)'; c.style.opacity='1'; c.style.transform='translateY(0) scale(1)'; }, i*35);
+      } else {
+        c.style.opacity='0'; c.style.transform='translateY(8px)';
+        setTimeout(()=>{ c.style.display='none'; }, 300);
+      }
+    });
+  });
+});
+
+/* ── CARD TILT ── */
+document.querySelectorAll('.serv-card, .precio-card').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*6;
+    const y=((e.clientY-r.top)/r.height-.5)*-6;
+    card.style.transform=`translateY(-10px) rotateX(${y}deg) rotateY(${x}deg)`;
+  });
+  card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+});
+
+/* ── SCHEDULE ── */
+const MAX_SPOTS = 15;
+
+/* ── RESERVATIONS (localStorage) ── */
+function storageKey(clase, day, time){ return `repx_${clase}_${day}_${time}`; }
+function getNames(clase, day, time){ return JSON.parse(localStorage.getItem(storageKey(clase,day,time))||'[]'); }
+function addName(clase, day, time, name){
+  const names = getNames(clase, day, time);
+  if(names.length >= MAX_SPOTS) return false;
+  names.push(name);
+  localStorage.setItem(storageKey(clase,day,time), JSON.stringify(names));
+  return true;
+}
+
+const sched = {
+  lunes:[
+    {t:'07:00–08:00',c:'Spinning',   inst:'Marc G.',  tp:'a'},
+    {t:'09:00–10:00',c:'Pilates',    inst:'Anna M.',  tp:'g'},
+    {t:'10:30–11:30',c:'Yoga',       inst:'Laura P.', tp:'g'},
+    {t:'18:00–19:00',c:'HIIT',       inst:'David R.', tp:'a'},
+    {t:'19:30–20:30',c:'BodyAttack', inst:'Sara L.',  tp:'a'},
+    {t:'20:30–21:15',c:'Stretching', inst:'Laura P.', tp:'g'},
+  ],
+  martes:[
+    {t:'07:00–08:00',c:'HIIT',       inst:'David R.', tp:'a'},
+    {t:'09:30–10:30',c:'Box Fit',    inst:'Jordi F.', tp:'a'},
+    {t:'18:00–19:00',c:'Zumba',      inst:'María S.', tp:'g'},
+    {t:'19:30–20:30',c:'Pilates',    inst:'Anna M.',  tp:'g'},
+    {t:'20:30–21:30',c:'Spinning',   inst:'Marc G.',  tp:'a'},
+  ],
+  miercoles:[
+    {t:'07:00–08:00',c:'Yoga',       inst:'Laura P.', tp:'g'},
+    {t:'09:00–10:00',c:'Pilates',    inst:'Anna M.',  tp:'g'},
+    {t:'10:30–11:30',c:'BodyAttack', inst:'Sara L.',  tp:'a'},
+    {t:'18:00–19:00',c:'HIIT',       inst:'David R.', tp:'a'},
+    {t:'19:30–20:30',c:'Zumba',      inst:'María S.', tp:'g'},
+    {t:'20:30–21:15',c:'Stretching', inst:'Laura P.', tp:'g'},
+  ],
+  jueves:[
+    {t:'07:00–08:00',c:'Spinning',   inst:'Marc G.',  tp:'a'},
+    {t:'09:30–10:30',c:'Box Fit',    inst:'Jordi F.', tp:'a'},
+    {t:'18:00–19:00',c:'Pilates',    inst:'Anna M.',  tp:'g'},
+    {t:'19:30–20:30',c:'HIIT',       inst:'David R.', tp:'a'},
+    {t:'20:30–21:30',c:'Yoga',       inst:'Laura P.', tp:'g'},
+  ],
+  viernes:[
+    {t:'07:00–08:00',c:'HIIT',       inst:'David R.', tp:'a'},
+    {t:'09:00–10:00',c:'Pilates',    inst:'Anna M.',  tp:'g'},
+    {t:'10:30–11:30',c:'Zumba',      inst:'María S.', tp:'g'},
+    {t:'18:00–19:00',c:'BodyAttack', inst:'Sara L.',  tp:'a'},
+    {t:'19:30–20:30',c:'Box Fit',    inst:'Jordi F.', tp:'a'},
+    {t:'20:30–21:15',c:'Stretching', inst:'Laura P.', tp:'g'},
+  ],
+  sabado:[
+    {t:'08:00–09:00',c:'Yoga',       inst:'Laura P.', tp:'g'},
+    {t:'09:30–10:30',c:'Spinning',   inst:'Marc G.',  tp:'a'},
+    {t:'10:30–11:30',c:'BodyAttack', inst:'Sara L.',  tp:'a'},
+    {t:'11:30–12:30',c:'Pilates',    inst:'Anna M.',  tp:'g'},
+    {t:'12:00–13:00',c:'Zumba',      inst:'María S.', tp:'g'},
+  ],
+};
+
+/* ── SPAIN TIME HELPERS ── */
+const DAY_MAP = { lunes:1, martes:2, miercoles:3, jueves:4, viernes:5, sabado:6 };
+const DAY_NAMES_ES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MONTH_NAMES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+function getSpainNow(){
+  return new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'}));
+}
+function getSpainDayNum(){ return getSpainNow().getDay(); } // 0=Sun,1=Mon,...,6=Sat
+
+/* Returns the Monday date string "YYYY-MM-DD" for current Spain week */
+function getMondayKey(){
+  const now = getSpainNow();
+  const d = now.getDay(); // 0=Sun
+  const diff = d === 0 ? -6 : 1 - d; // days back to Monday
+  const mon = new Date(now);
+  mon.setDate(now.getDate() + diff);
+  return mon.toISOString().split('T')[0];
+}
+
+/* ── WEEK RESET ── */
+function checkWeekReset(){
+  const weekKey = getMondayKey();
+  const stored = localStorage.getItem('repx_week');
+  if(stored !== weekKey){
+    // New week → wipe all class reservations
+    const toDelete = [];
+    for(let i=0; i<localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.startsWith('repx_') && k !== 'repx_week') toDelete.push(k);
+    }
+    toDelete.forEach(k => localStorage.removeItem(k));
+    localStorage.setItem('repx_week', weekKey);
+  }
+}
+checkWeekReset();
+
+/* ── DAY AVAILABILITY ── */
+function isDayAvailable(tabName){
+  const current = getSpainDayNum(); // 0=Sun
+  const tabNum  = DAY_MAP[tabName]; // 1=Mon…6=Sat
+  if(current === 0) return true;    // Sunday: all open (fresh week)
+  return tabNum > current;          // Only strictly future days
+}
+function isDayPast(tabName){
+  const current = getSpainDayNum();
+  if(current === 0) return false;
+  return DAY_MAP[tabName] < current;
+}
+function isDayToday(tabName){
+  const current = getSpainDayNum();
+  return DAY_MAP[tabName] === current;
+}
+
+/* ── CLOCK ── */
+/* ── GYM HOURS ──
+   Mon–Fri: 07:00–22:00
+   Sat:     08:00–20:00
+   Sun:     09:00–14:00  */
+function updateOpenStatus(){
+  const now  = getSpainNow();
+  const day  = now.getDay();               // 0=Sun,1=Mon…6=Sat
+  const mins = now.getHours()*60 + now.getMinutes();
+  let open, hint;
+  if(day >= 1 && day <= 5){               // Mon–Fri
+    open = mins >= 7*60 && mins < 22*60;
+    hint = open ? 'Cierra a las 22:00' : (mins < 7*60 ? 'Abre a las 7:00' : 'Abre mañana a las 7:00');
+  } else if(day === 6){                   // Sat
+    open = mins >= 8*60 && mins < 20*60;
+    hint = open ? 'Cierra a las 20:00' : (mins < 8*60 ? 'Abre a las 8:00' : 'Abre mañana a las 9:00');
+  } else {                                // Sun
+    open = mins >= 9*60 && mins < 14*60;
+    hint = open ? 'Cierra a las 14:00' : (mins < 9*60 ? 'Abre a las 9:00' : 'Abre el lunes a las 7:00');
+  }
+  const statusEl = document.getElementById('openStatus');
+  const dotEl    = document.getElementById('pillDot');
+  if(statusEl) statusEl.textContent = open ? 'Abierto ahora' : 'Cerrado';
+  if(dotEl)    dotEl.style.background = open ? '#7DC884' : '#E07070';
+  // Update clock note with closing/opening hint
+  const noteEl = document.getElementById('clockNote');
+  if(noteEl) noteEl.textContent = hint + ' · Las reservas cierran el día anterior.';
+}
+
+function updateClock(){
+  const now = getSpainNow();
+  const dayName = DAY_NAMES_ES[now.getDay()];
+  const date    = now.getDate();
+  const month   = MONTH_NAMES_ES[now.getMonth()];
+  const hh      = String(now.getHours()).padStart(2,'0');
+  const mm      = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('clockText').textContent = `${dayName}, ${date} de ${month} · ${hh}:${mm}`;
+  updateOpenStatus();
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+/* ── SCHEDULE RENDER ── */
+let currentDay = 'lunes';
+
+function renderSched(day){
+  currentDay = day;
+  const available = isDayAvailable(day);
+  const tb = document.getElementById('scheduleBody');
+
+  // Closed banner above table
+  const banner = document.getElementById('schedClosedBanner');
+  if(!available){
+    const reason = isDayPast(day)
+      ? 'Este día ya ha pasado. Las reservas están cerradas.'
+      : isDayToday(day)
+        ? 'Las reservas para hoy están cerradas. Puedes reservar desde mañana.'
+        : '';
+    banner.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> ${reason}`;
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  tb.innerHTML=(sched[day]||[]).map(r=>{
+    const names   = getNames(r.c, day, r.t);
+    const taken   = names.length;
+    const remaining = MAX_SPOTS - taken;
+    const full    = taken >= MAX_SPOTS;
+    const almost  = taken >= MAX_SPOTS - 3;
+    const pColor  = full ? '#C05050' : almost ? 'var(--accent)' : 'var(--primary)';
+    const plazasHTML = full
+      ? `<span style="color:#C05050;font-weight:700;font-size:.83rem">Llena</span>`
+      : `<span style="color:${pColor};font-weight:700;font-size:.83rem">${taken}/${MAX_SPOTS}</span>
+         <span style="color:var(--text-lt);font-size:.78rem"> · quedan ${remaining}</span>`;
+    let actionHTML;
+    if(!available){
+      actionHTML = `<span style="font-size:.78rem;color:var(--text-lt)">Cerrado</span>`;
+    } else if(full){
+      actionHTML = `<span style="font-size:.78rem;color:var(--text-lt)">Sin plazas</span>`;
+    } else {
+      actionHTML = `<button class="btn btn-primary" style="padding:7px 16px;font-size:.78rem;border-radius:8px" onclick="openBook('${r.c}','${day}','${r.t}')">Reservar</button>`;
+    }
+    return `<tr>
+      <td class="time-col">${r.t}</td>
+      <td><span class="slot slot-${r.tp}">${r.c}</span></td>
+      <td style="color:var(--text-mid);font-size:.84rem">${r.inst}</td>
+      <td>${plazasHTML}</td>
+      <td>${actionHTML}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── INIT TABS ── */
+function initScheduleTabs(){
+  const tabs = document.querySelectorAll('.day-tab');
+  let firstAvailable = null;
+
+  tabs.forEach(tab=>{
+    const day = tab.dataset.day;
+    if(isDayPast(day)){
+      tab.classList.add('past');
+    } else if(isDayToday(day)){
+      tab.classList.add('today-tab');
+    } else {
+      if(!firstAvailable) firstAvailable = tab;
+    }
+
+    tab.addEventListener('click', ()=>{
+      // Blocked tabs still show schedule (read-only), just can't book
+      tabs.forEach(t=> t.classList.remove('active'));
+      tab.classList.add('active');
+      const tb = document.getElementById('scheduleBody');
+      tb.style.cssText='opacity:0;transform:translateY(6px)';
+      setTimeout(()=>{
+        renderSched(day);
+        requestAnimationFrame(()=> requestAnimationFrame(()=>{
+          tb.style.cssText='opacity:1;transform:translateY(0);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)';
+        }));
+      }, 80);
+    });
+  });
+
+  // Auto-select first available day; fallback to first tab
+  const defaultTab = firstAvailable || tabs[0];
+  if(defaultTab){
+    defaultTab.classList.add('active');
+    renderSched(defaultTab.dataset.day);
+  }
+}
+initScheduleTabs();
+
+/* ── RESERVA TABS ── */
+document.querySelectorAll('.res-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.res-tab').forEach(t=> t.classList.remove('active'));
+    document.querySelectorAll('.res-content').forEach(c=> c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ══════════════════════════════════════════
+   AUTH — Sistema de autenticación local
+══════════════════════════════════════════ */
+
+const ADMIN_PASS = 'repxadmin2024';
+
+async function sha256(msg){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('repx_users')||'[]'); }catch{ return []; } }
+function saveUsers(u){ localStorage.setItem('repx_users', JSON.stringify(u)); }
+function getSession(){ try{ return JSON.parse(sessionStorage.getItem('repx_session')||'null'); }catch{ return null; } }
+function setSession(u){ sessionStorage.setItem('repx_session', JSON.stringify(u)); }
+function clearSession(){ sessionStorage.removeItem('repx_session'); }
+
+function updateNavAuth(){
+  const s = getSession();
+  const btn = document.getElementById('authBtn');
+  if(!btn) return;
+  btn.textContent = s ? s.nombre + ' ▾' : 'Iniciar sesión';
+}
+
+function renderAuthDD(){
+  const dd = document.getElementById('authDD');
+  const s = getSession();
+  if(s){
+    dd.innerHTML = `
+      <div class="auth-dd-user">
+        <div class="auth-dd-name">${sanitize(s.nombre)} ${sanitize(s.apellidos)}</div>
+        <div class="auth-dd-email">${sanitize(s.email)}</div>
+      </div>
+      <div class="auth-dd-sep"></div>
+      <button class="auth-dd-link" onclick="authLogout()">Cerrar sesión</button>`;
+  } else {
+    dd.innerHTML = `
+      <div class="auth-dd-title">Iniciar sesión</div>
+      <div class="auth-dd-form">
+        <input type="email" id="ddEmail" class="form-input" placeholder="Email" autocomplete="email">
+        <input type="password" id="ddPass" class="form-input" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter')authLoginDD()">
+        <p class="auth-dd-err" id="ddErr"></p>
+        <button class="btn btn-primary" onclick="authLoginDD()">Entrar</button>
+      </div>
+      <div class="auth-dd-sep"></div>
+      <button class="auth-dd-link" onclick="closeAuthDD();document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">¿No tienes cuenta? <strong>Regístrate aquí</strong></button>`;
+  }
+}
+
+function toggleAuthDD(){
+  const dd = document.getElementById('authDD');
+  const isOpen = dd.classList.contains('open');
+  if(!isOpen) renderAuthDD();
+  dd.classList.toggle('open');
+}
+function closeAuthDD(){ document.getElementById('authDD').classList.remove('open'); }
+
+document.addEventListener('click', function(e){
+  const wrap = document.getElementById('authWrap');
+  if(wrap && !wrap.contains(e.target)) closeAuthDD();
+});
+
+async function authLoginDD(){
+  const email = (document.getElementById('ddEmail').value||'').trim().toLowerCase();
+  const pass  = document.getElementById('ddPass').value||'';
+  const errEl = document.getElementById('ddErr');
+  errEl.style.display = 'none';
+  if(!email || !pass){
+    errEl.textContent = 'Introduce email y contraseña.'; errEl.style.display = 'block'; return;
+  }
+  const users = getUsers();
+  const user = users.find(u => u.email.toLowerCase() === email);
+  if(!user){
+    errEl.textContent = 'Email o contraseña incorrectos.'; errEl.style.display = 'block'; return;
+  }
+  const passHash = await sha256(pass);
+  if(user.passHash !== passHash){
+    errEl.textContent = 'Email o contraseña incorrectos.'; errEl.style.display = 'block'; return;
+  }
+  if(user.status !== 'approved'){
+    errEl.textContent = 'Tu cuenta está pendiente de aprobación. Te avisaremos pronto.'; errEl.style.display = 'block'; return;
+  }
+  setSession({email: user.email, nombre: user.nombre, apellidos: user.apellidos});
+  closeAuthDD();
+  updateNavAuth();
+}
+
+function authLogout(){
+  clearSession();
+  closeAuthDD();
+  updateNavAuth();
+}
+
+/* ── ADMIN PANEL ── */
+function openAdmin(){
+  const pass = prompt('Contraseña de administrador:');
+  if(!pass) return;
+  if(pass !== ADMIN_PASS){ alert('Contraseña incorrecta.'); return; }
+  renderAdminPanel();
+  document.getElementById('adminOverlay').classList.add('open');
+}
+function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('open'); }
+
+function renderAdminPanel(){
+  const users = getUsers();
+  const pendingCount = users.filter(u=>u.status==='pending').length;
+  document.getElementById('adminCount').textContent =
+    `${users.length} usuario${users.length!==1?'s':''} registrado${users.length!==1?'s':''} · ${pendingCount} pendiente${pendingCount!==1?'s':''}`;
+  const list = document.getElementById('adminUserList');
+  if(users.length === 0){
+    list.innerHTML = '<p style="color:var(--text-mid);font-size:.9rem;padding:20px 0">No hay usuarios registrados aún.</p>';
+    return;
+  }
+  list.innerHTML = users.map((u, i) => `
+    <div class="admin-row">
+      <div class="admin-info">
+        <div class="admin-name">${sanitize(u.nombre)} ${sanitize(u.apellidos)}</div>
+        <div class="admin-meta">${sanitize(u.email)} · ${sanitize(u.plan||'')}</div>
+        <div class="admin-meta">Registro: ${new Date(u.fechaRegistro).toLocaleDateString('es-ES')}</div>
+      </div>
+      <span class="admin-badge ${u.status}">${u.status==='approved'?'Aprobado':'Pendiente'}</span>
+      <button class="admin-act ${u.status==='approved'?'revoke':'approve'}"
+        onclick="toggleUserStatus(${i})">${u.status==='approved'?'Revocar':'Aprobar'}</button>
+    </div>`).join('');
+}
+
+function toggleUserStatus(idx){
+  const users = getUsers();
+  if(!users[idx]) return;
+  users[idx].status = users[idx].status === 'approved' ? 'pending' : 'approved';
+  saveUsers(users);
+  // Si se revoca al usuario con sesión activa, cerrar sesión
+  const s = getSession();
+  if(s && users[idx].email === s.email && users[idx].status === 'pending'){
+    clearSession(); updateNavAuth();
+  }
+  renderAdminPanel();
+}
+
+// Atajo de teclado: Ctrl+Mayús+A (o Cmd+Mayús+A en Mac)
+document.addEventListener('keydown', function(e){
+  if((e.ctrlKey||e.metaKey) && e.shiftKey && e.key==='0'){ e.preventDefault(); openAdmin(); }
+});
+
+/* ── OVERLAYS ── */
+function openOverlay(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeOverlay(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.overlay').forEach(o=> o.addEventListener('click', e=>{ if(e.target===o) closeOverlay(o.id); }));
+
+let bookingCtx = {c:'', day:'', t:''};
+
+function openBook(c, day, t){
+  const s = getSession();
+  if(!s){
+    // No tiene sesión → abrir dropdown de login
+    window.scrollTo({top:0, behavior:'smooth'});
+    setTimeout(()=>{
+      renderAuthDD();
+      document.getElementById('authDD').classList.add('open');
+      const errEl = document.getElementById('ddErr');
+      if(errEl){ errEl.textContent='Inicia sesión para reservar una clase.'; errEl.style.display='block'; }
+    }, 400);
+    return;
+  }
+  bookingCtx = {c, day, t};
+  const names = getNames(c, day, t);
+  const taken = names.length;
+  const remaining = MAX_SPOTS - taken;
+  document.getElementById('bookClassName').textContent = `${c} — ${t}`;
+  document.getElementById('bookSpots').textContent = `${taken}/${MAX_SPOTS} · quedan ${remaining} plaza${remaining!==1?'s':''}`;
+  // Pre-rellenar con el nombre del usuario logueado (readonly)
+  const inp = document.getElementById('bookNameInput');
+  inp.value = `${s.nombre} ${s.apellidos}`;
+  inp.readOnly = true;
+  document.getElementById('bookError').style.display = 'none';
+  openOverlay('overlayBook');
+}
+
+function confirmBook(e){
+  e.preventDefault();
+  const name = document.getElementById('bookNameInput').value.trim();
+  const errEl = document.getElementById('bookError');
+  if(!name){ errEl.textContent='Por favor, introduce tu nombre.'; errEl.style.display='block'; return; }
+  const {c, day, t} = bookingCtx;
+  const existing = getNames(c, day, t);
+  const duplicate = existing.some(n => n.toLowerCase() === name.toLowerCase());
+  if(duplicate){
+    errEl.textContent = `"${name}" ya tiene una plaza reservada en esta clase.`;
+    errEl.style.display = 'block';
+    return;
+  }
+  const ok = addName(c, day, t, name);
+  if(!ok){
+    errEl.textContent = 'Esta clase ya está llena.';
+    errEl.style.display = 'block';
+    return;
+  }
+  closeOverlay('overlayBook');
+  renderSched(day);
+  document.getElementById('okTitle').textContent = '¡Plaza reservada!';
+  document.getElementById('okMsg').textContent = `Hola ${name}, tu plaza en ${c} (${t}) está confirmada. ¡Te esperamos en REPX Studio!`;
+  openOverlay('overlayOk');
+}
+
+/* ══════════════════════════════════════════
+   SEGURIDAD — helpers
+══════════════════════════════════════════ */
+
+// Sanitiza texto de usuario antes de cualquier uso en DOM
+function sanitize(str){
+  const d = document.createElement('div');
+  d.textContent = String(str).trim().slice(0, 300);
+  return d.innerHTML;
+}
+
+// Rate limiter: máx 5 envíos de formulario por sesión (15 min ventana)
+const _rl = { n: 0, until: 0 };
+function checkRateLimit(){
+  const now = Date.now();
+  if(now > _rl.until){ _rl.n = 0; _rl.until = now + 15*60*1000; }
+  if(_rl.n >= 5) return false;
+  _rl.n++;
+  return true;
+}
+
+/* ── Validación de email ── */
+const FAKE_DOMAINS = new Set([
+  'mailinator.com','guerrillamail.com','tempmail.com','throwam.com',
+  'yopmail.com','sharklasers.com','guerrillamailblock.com','grr.la',
+  'guerrillamail.info','spam4.me','trashmail.com','dispostable.com',
+  'mailnull.com','spamgourmet.com','trashmail.me','fakeinbox.com',
+  'maildrop.cc','spamfree24.org','discard.email','tempr.email',
+  'throwam.com','crazymailing.com','mailtemp.info','temp-mail.org',
+  'getnada.com','mohmal.com','10minutemail.com','tempinbox.com',
+]);
+function isValidEmail(email){
+  // Formato estricto
+  const re = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+  if(!re.test(email)) return false;
+  const domain = email.split('@')[1].toLowerCase();
+  if(FAKE_DOMAINS.has(domain)) return false;
+  return true;
+}
+
+/* ── ALTA — envío de email al propietario ── */
+async function handleAlta(e){
+  e.preventDefault();
+
+  // Honeypot anti-bot
+  if(document.getElementById('altaHoneypot').value !== ''){
+    e.target.reset(); return; // bot silenciado
+  }
+
+  if(!checkRateLimit()){
+    const err = document.getElementById('altaError');
+    err.textContent = 'Demasiados envíos. Espera unos minutos o llámanos directamente.';
+    err.style.display = 'block';
+    return;
+  }
+
+  const nombre      = sanitize(document.getElementById('altaNombre').value);
+  const apellidos   = sanitize(document.getElementById('altaApellidos').value);
+  const email       = sanitize(document.getElementById('altaEmail').value);
+  const telefono    = sanitize(document.getElementById('altaTelefono').value);
+  const fecha_nac   = sanitize(document.getElementById('altaFecha').value);
+  const plan        = sanitize(document.getElementById('altaPlan').value);
+  const como        = sanitize(document.getElementById('altaConocer').value);
+
+  // Validación email real
+  if(!isValidEmail(email)){
+    const err = document.getElementById('altaError');
+    err.textContent = 'Introduce un email válido (no se aceptan emails temporales).';
+    err.style.display = 'block';
+    return;
+  }
+
+  // Validación email duplicado
+  if(getUsers().some(u => u.email.toLowerCase() === email.toLowerCase())){
+    const err = document.getElementById('altaError');
+    err.textContent = 'Este email ya está registrado. Inicia sesión desde el botón superior.';
+    err.style.display = 'block';
+    return;
+  }
+
+  // Validación edad mínima 16 años
+  const hoy = new Date();
+  const nac = new Date(fecha_nac);
+  let edad = hoy.getFullYear() - nac.getFullYear();
+  const mesOk = hoy.getMonth() > nac.getMonth() || (hoy.getMonth() === nac.getMonth() && hoy.getDate() >= nac.getDate());
+  if (!mesOk) edad--;
+  if (edad < 16) {
+    const err = document.getElementById('altaError');
+    err.textContent = 'Debes tener al menos 16 años para registrarte.';
+    err.style.display = 'block';
+    return;
+  }
+
+  // Validación contraseña
+  const password = document.getElementById('altaPassword').value;
+  const passwordConfirm = document.getElementById('altaPasswordConfirm').value;
+  if(password.length < 6){
+    const err = document.getElementById('altaError');
+    err.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+    err.style.display = 'block';
+    return;
+  }
+  if(password !== passwordConfirm){
+    const err = document.getElementById('altaError');
+    err.textContent = 'Las contraseñas no coinciden.';
+    err.style.display = 'block';
+    return;
+  }
+
+  const btn = document.getElementById('altaBtn');
+  btn.textContent = 'Enviando…';
+  btn.disabled = true;
+
+  // Guardar usuario localmente (pendiente de aprobación)
+  const passHash = await sha256(password);
+  const newUser = {
+    id: Date.now().toString(),
+    nombre, apellidos,
+    email: email.toLowerCase(),
+    passHash,
+    telefono, fechaNac: fecha_nac, plan,
+    comoConocer: como || 'No indicado',
+    fechaRegistro: new Date().toISOString(),
+    status: 'pending'
+  };
+  const allUsers = getUsers();
+  allUsers.push(newUser);
+  saveUsers(allUsers);
+
+  const templateParams = {
+    nombre, apellidos, email, telefono, fecha_nac, plan,
+    como_conociste: como || 'No indicado',
+    name:  `${nombre} ${apellidos}`,
+    title: `Nueva alta REPX: ${nombre} ${apellidos}`,
+  };
+
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+    console.info('[REPX] Email enviado correctamente.');
+  } catch(err) {
+    console.error('[REPX] Error EmailJS:', err);
+    const altaErr = document.getElementById('altaError');
+    altaErr.textContent = `Error al enviar notificación (${err?.text || err?.message || 'revisa la consola'}). Tu solicitud sí se ha registrado.`;
+    altaErr.style.display = 'block';
+  }
+
+  btn.textContent = 'Solicitar alta';
+  btn.disabled = false;
+  e.target.reset();
+  document.getElementById('okTitle').textContent = '¡Bienvenido/a a REPX!';
+  document.getElementById('okMsg').textContent   = `Hola ${nombre}, hemos recibido tu solicitud. Te llamaremos en menos de 24h para completar el alta. ¡Hasta pronto!`;
+  openOverlay('overlayOk');
+}
+
+/* ── RESTO DE FORMULARIOS ── */
+const msgs = {
+  reserva:  ['¡Solicitud recibida!', 'Hemos recibido tu reserva. Confirmaremos tu plaza por email. ¡Hasta pronto!'],
+  sesion:   ['¡Plan en proceso!',    'Nuestro equipo te contactará pronto para diseñar tu plan personalizado.'],
+  contacto: ['¡Mensaje recibido!',   'Gracias por escribirnos. Te responderemos en las próximas horas.'],
+};
+function handleForm(e, tipo){
+  e.preventDefault();
+  if(!checkRateLimit()) return;
+  const [t, m] = msgs[tipo] || msgs.contacto;
+  document.getElementById('okTitle').textContent = t;
+  document.getElementById('okMsg').textContent   = m;
+  e.target.reset();
+  openOverlay('overlayOk');
+}
+
+// Inicializar estado de auth en el nav
+updateNavAuth();
+
+/* ── CONSOLA — aviso de seguridad ── */
+console.log('%c⚠ Zona privada', 'color:#C05050;font-size:1.4rem;font-weight:900');
+console.log('%cSi alguien te ha pedido que pegues código aquí, es un intento de fraude. Cierra esta ventana.', 'color:#5C5A56;font-size:.85rem');
+</script>
+</body>
+</html>
