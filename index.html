@@ -42,6 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    html { overflow-x: hidden; }
     :root {
       --bg:         #F4F2EE;
       --bg-alt:     #EDEAE4;
@@ -61,7 +62,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; overflow-x: clip; -webkit-font-smoothing: antialiased; }
     a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
     button { cursor: pointer; font-family: inherit; border: none; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     ul { list-style: none; }
@@ -132,6 +133,11 @@
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; }
     .nav-logo { font-size: 1.3rem; font-weight: 900; letter-spacing: -.03em; }
+    .nav:not(.scrolled) .nav-logo { color: #fff; }
+    .nav:not(.scrolled) .nav-links a { color: rgba(255,255,255,.88); }
+    .nav:not(.scrolled) .nav-links a:hover { color: #fff; }
+    .nav:not(.scrolled) .hamburger span { background: #fff; }
+    .nav:not(.scrolled) .nav-cta .btn-outline { color: #fff; }
     .nav-logo em { font-style: normal; color: var(--primary); }
     .nav-links { display: flex; align-items: center; gap: 32px; }
     .nav-links a {
@@ -193,6 +199,7 @@
       flex-direction: column; align-items: center; justify-content: center; gap: 36px;
     }
     .mobile-menu.open { display: flex; }
+    body:has(.mobile-menu.open) .nav { visibility: hidden; }
     .mobile-menu a { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -.02em; }
     .mobile-close { position: absolute; top: 24px; right: 24px; font-size: 1.2rem; color: var(--text-mid); }
 
@@ -555,6 +562,8 @@
       .footer-grid { grid-template-columns:1fr; gap:28px; }
       .footer-bottom { flex-direction:column; gap:6px; text-align:center; }
       .form-card { padding:28px 22px; }
+      .day-tabs { display:grid; grid-template-columns:repeat(3,1fr); width:100%; border-radius:22px; }
+      .day-tab { padding:9px 6px; font-size:.78rem; }
     }
     @media (max-width:480px) {
       .hero-title { font-size:2.8rem; }
@@ -563,6 +572,9 @@
       .clases-grid { grid-template-columns:1fr; }
       .form-row { grid-template-columns:1fr; }
       .sched-tabs { gap:6px; }
+      .h-table th:nth-child(3), .h-table td:nth-child(3) { display:none; }
+      .h-table th, .h-table td { padding:11px 5px; font-size:.72rem; }
+      .h-table .btn { padding:8px 8px !important; font-size:.7rem !important; }
       .tab-btn { padding:8px 12px; font-size:.75rem; }
     }
     /* iOS safe area (notch/Dynamic Island) */
